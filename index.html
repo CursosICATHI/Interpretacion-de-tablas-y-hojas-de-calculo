@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.1 Interpretación de tablas y hojas de cálculo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const slides = [
+    // ---------- 1. PORTADA ----------
+    { tipo: 'portada' },
+
+    // ---------- 2. INDICE ----------
+    {
+        titulo: 'Índice',
+        num: '2 / 22',
+        body: `<div class="columns" style="font-size:17px;line-height:2.3;">
+            <div><strong style="color:#3d5a96;">1. La unidad 3 en contexto</strong><br>
+            <strong style="color:#3d5a96;">2. Hojas de cálculo</strong><br>
+            <strong style="color:#3d5a96;">3. Datos, variables y tablas</strong><br>
+            <strong style="color:#3d5a96;">4. Tipos de datos</strong><br>
+            <strong style="color:#3d5a96;">5. Cómo leer una tabla</strong></div>
+            <div><strong style="color:#3d5a96;">6. Ejemplos prácticos</strong><br>
+            - Ventas<br>
+            - Inventario<br>
+            - Calificaciones<br>
+            - Gastos del hogar<br>
+            - Asistencia<br>
+            - Encuesta de clientes<br><br>
+            <strong style="color:#3d5a96;">7. Analizar con IA</strong><br>
+            <strong style="color:#3d5a96;">8. Verificar y practicar</strong></div>
+        </div>`
+    },
+
+    // ---------- 3. UNIDAD 3 ----------
+    {
+        titulo: '1. La unidad 3 en contexto',
+        num: '3 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">En esta unidad aprenderás a <strong>leer datos, analizarlos con IA y tomar mejores decisiones</strong>.</p>
+        <div class="elemento-card"><span class="letra">1</span><strong>Interpretar tablas</strong> y hojas de cálculo (este tema).</div>
+        <div class="elemento-card"><span class="letra">2</span><strong>Analizar datos</strong> mediante IA.</div>
+        <div class="elemento-card"><span class="letra">3</span><strong>Generar gráficas</strong> y reportes.</div>
+        <div class="elemento-card"><span class="letra">4</span><strong>Proyecto:</strong> análisis de un caso real o simulado.</div>
+        <div class="block block-blue" style="margin-top:12px;"><div class="block-title">Objetivo de la unidad</div>
+        Comprender los conceptos básicos de <strong>datos, variables, tablas y visualizaciones</strong>.</div>`
+    },
+
+    // ---------- 4. HOJAS DE CALCULO ----------
+    {
+        titulo: '2. ¿Qué es una hoja de cálculo?',
+        num: '4 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Una <strong>hoja de cálculo</strong> es una herramienta digital para <strong>organizar, calcular y analizar datos</strong> en filas y columnas.</p>
+        <div class="block block-blue"><div class="block-title">Ejemplos de herramientas</div>
+        <span class="tag">Excel</span> <span class="tag">Google Sheets</span> <span class="tag">LibreOffice Calc</span></div>
+        <div class="columns">
+            <div><div class="block"><div class="block-title">Elementos básicos</div>
+            <ul style="font-size:15px;margin:0;">
+                <li><strong>Fila</strong>: línea horizontal (1, 2, 3…).</li>
+                <li><strong>Columna</strong>: línea vertical (A, B, C…).</li>
+                <li><strong>Celda</strong>: la unión de una fila y una columna.</li>
+            </ul></div></div>
+            <div><div class="block block-pink"><div class="block-title">Ejemplo</div>
+            <p style="font-size:14px;margin:0;">La celda <strong>B3</strong> está en la columna B y la fila 3. Ahí puede ir un valor, un texto o una fórmula.</p></div></div>
+        </div>
+        <div class="block block-vino" style="margin-top:15px;"><div class="block-title">Para este curso</div>
+        Lo importante es <strong>leer y entender</strong> la información que ya está organizada.</div>`
+    },
+
+    // ---------- 5. DATOS VARIABLES TABLAS ----------
+    {
+        titulo: '3. Datos, variables y tablas',
+        num: '5 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Dato</div>
+        Un valor suelto: <em>"500"</em>, <em>"Juan"</em>, <em>"12 de marzo"</em>. Por sí solo dice poco.</div>
+        <div class="block"><div class="block-title">Variable</div>
+        La característica que se mide: <em>ventas</em>, <em>edad</em>, <em>producto</em>, <em>fecha</em>.</div>
+        <div class="block block-pink"><div class="block-title">Tabla</div>
+        Datos organizados en <strong>columnas (variables)</strong> y <strong>filas (registros)</strong>. Cada fila es un caso completo.</div>
+        <div class="block block-vino"><div class="block-title">Idea clave</div>
+        Una tabla bien hecha <strong>se puede leer como una historia</strong>: cada fila cuenta algo, cada columna mide algo.</div>`
+    },
+
+    // ---------- 6. TIPOS DE DATOS ----------
+    {
+        titulo: '4. Tipos de datos',
+        num: '6 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Saber el <strong>tipo de dato</strong> te dice qué puedes hacer con él.</p>
+        <div class="columns">
+            <div><div class="block block-blue"><div class="block-title">Numéricos</div>
+            <ul style="font-size:15px;margin:0;">
+                <li>Enteros: 12, 45, 100</li>
+                <li>Decimales: 3.5, 19.99</li>
+                <li>Moneda: $250.00</li>
+            </ul>
+            <p style="font-size:13px;color:#666;">Se pueden <strong>sumar, promediar, comparar</strong>.</p></div></div>
+            <div><div class="block block-pink"><div class="block-title">Texto y otros</div>
+            <ul style="font-size:15px;margin:0;">
+                <li>Texto: nombres, productos</li>
+                <li>Fecha: 08/08/2026</li>
+                <li>Categorías: Sí/No, Alta/Media/Baja</li>
+            </ul>
+            <p style="font-size:13px;color:#666;">Se <strong>clasifican y agrupan</strong>.</p></div></div>
+        </div>
+        <div class="block" style="margin-top:15px;"><div class="block-title">Consejo</div>
+        Antes de analizar, revisa que cada columna tenga el <strong>mismo tipo de dato</strong> en todas sus filas.</div>`
+    },
+
+    // ---------- 7. COMO LEER TABLA ----------
+    {
+        titulo: '5. ¿Cómo leer una tabla?',
+        num: '7 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Paso 1: Leer los encabezados</div>
+        La primera fila dice <strong>qué mide cada columna</strong>. Ejemplo: Producto, Precio, Cantidad, Total.</div>
+        <div class="block"><div class="block-title">Paso 2: Leer una fila completa</div>
+        Cada fila es un registro. Ejemplo: <em>"Café, $25, 10, $250"</em> = vendí 10 cafés a $25 = $250.</div>
+        <div class="block block-pink"><div class="block-title">Paso 3: Comparar y resumir</div>
+        ¿Qué producto vende más? ¿Qué mes es el mejor? ¿Cuál es el total general?</div>
+        <div class="block block-vino"><div class="block-title">Regla</div>
+        <strong>Encabezados = qué se mide. Fila = un caso. Números = para comparar.</strong></div>`
+    },
+
+    // ---------- 8. EJEMPLO 1 ----------
+    {
+        titulo: '6.1 Ejemplo: Tabla de ventas',
+        num: '8 / 22',
+        body: `<div class="example-box">
+            <h4>💵 Ventas de la semana (cafetería)</h4>
+            <p style="font-size:14px;color:#666;">Cada fila es la venta de un producto en un día.</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Total</th></tr>
+                <tr><td>Café</td><td>$25</td><td>10</td><td>$250</td></tr>
+                <tr><td>Té</td><td>$20</td><td>5</td><td>$100</td></tr>
+                <tr><td>Pan dulce</td><td>$15</td><td>8</td><td>$120</td></tr>
+            </table></div>
+            <div class="prompt">"¿Qué me dice esta tabla de ventas?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> el café es el producto con mayor ingreso ($250) y el té el de menor ($100). <strong>Total: $470.</strong></p>
+        </div>`
+    },
+
+    // ---------- 9. EJEMPLO 2 ----------
+    {
+        titulo: '6.2 Ejemplo: Tabla de inventario',
+        num: '9 / 22',
+        body: `<div class="example-box">
+            <h4>📦 Inventario de una tienda</h4>
+            <p style="font-size:14px;color:#666;">Control de existencia de productos.</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Producto</th><th>Existencias</th><th>Mínimo</th><th>Estado</th></tr>
+                <tr><td>Cuaderno</td><td>40</td><td>20</td><td>OK</td></tr>
+                <tr><td>Lápiz</td><td>5</td><td>30</td><td>Agotándose</td></tr>
+                <tr><td>Mochila</td><td>2</td><td>10</td><td>Agotándose</td></tr>
+            </table></div>
+            <div class="prompt">"¿Qué productos requieren pedido?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> el lápiz y la mochila están <strong>por debajo del mínimo</strong> y hay que reabastecerlos. El cuaderno está bien.</p>
+        </div>`
+    },
+
+    // ---------- 10. EJEMPLO 3 ----------
+    {
+        titulo: '6.3 Ejemplo: Tabla de calificaciones',
+        num: '10 / 22',
+        body: `<div class="example-box">
+            <h4>🎓 Calificaciones de un grupo</h4>
+            <p style="font-size:14px;color:#666;">Notas de alumnos por unidad.</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Alumno</th><th>U1</th><th>U2</th><th>U3</th></tr>
+                <tr><td>Ana</td><td>9</td><td>8</td><td>10</td></tr>
+                <tr><td>Luis</td><td>6</td><td>7</td><td>6</td></tr>
+                <tr><td>Mía</td><td>8</td><td>9</td><td>9</td></tr>
+            </table></div>
+            <div class="prompt">"¿Quién va mejor y quién necesita apoyo?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> Ana es la que mejor promedio lleva; <strong>Luis necesita apoyo</strong> en todas las unidades. Mía es constante.</p>
+        </div>`
+    },
+
+    // ---------- 11. EJEMPLO 4 ----------
+    {
+        titulo: '6.4 Ejemplo: Gastos del hogar',
+        num: '11 / 22',
+        body: `<div class="example-box">
+            <h4>🏠 Gastos del mes</h4>
+            <p style="font-size:14px;color:#666;">Control del presupuesto familiar.</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Concepto</th><th>Monto</th><th>Presupuesto</th><th>Diferencia</th></tr>
+                <tr><td>Comida</td><td>$3,200</td><td>$3,500</td><td>+$300</td></tr>
+                <tr><td>Transporte</td><td>$900</td><td>$700</td><td>-$200</td></tr>
+                <tr><td>Servicios</td><td>$1,100</td><td>$1,000</td><td>-$100</td></tr>
+            </table></div>
+            <div class="prompt">"¿En qué se gastó de más?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> la comida quedó debajo del presupuesto (bien), pero transporte y servicios <strong>se pasaron</strong> del presupuesto.</p>
+        </div>`
+    },
+
+    // ---------- 12. EJEMPLO 5 ----------
+    {
+        titulo: '6.5 Ejemplo: Tabla de asistencia',
+        num: '12 / 22',
+        body: `<div class="example-box">
+            <h4>📋 Asistencia a clases</h4>
+            <p style="font-size:14px;color:#666;">Registro semanal de un taller.</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Día</th><th>Asistieron</th><th>Inscritos</th><th>% Asistencia</th></tr>
+                <tr><td>Lunes</td><td>18</td><td>25</td><td>72%</td></tr>
+                <tr><td>Miércoles</td><td>22</td><td>25</td><td>88%</td></tr>
+                <tr><td>Viernes</td><td>15</td><td>25</td><td>60%</td></tr>
+            </table></div>
+            <div class="prompt">"¿Qué día tiene menor asistencia?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> el viernes es el día con menos asistencia (60%). El miércoles es el mejor (88%).</p>
+        </div>`
+    },
+
+    // ---------- 13. EJEMPLO 6 ----------
+    {
+        titulo: '6.6 Ejemplo: Encuesta de clientes',
+        num: '13 / 22',
+        body: `<div class="example-box">
+            <h4>😊 Satisfacción de clientes</h4>
+            <p style="font-size:14px;color:#666;">Resultados de una encuesta simple (1 a 5).</p>
+            <div class="resultado"><div class="r-title">Tabla</div>
+            <table style="font-size:12px;margin:0;">
+                <tr><th>Cliente</th><th>Atención</th><th>Precio</th><th>Recomendaría</th></tr>
+                <tr><td>Cliente 1</td><td>5</td><td>4</td><td>Sí</td></tr>
+                <tr><td>Cliente 2</td><td>3</td><td>2</td><td>No</td></tr>
+                <tr><td>Cliente 3</td><td>4</td><td>4</td><td>Sí</td></tr>
+            </table></div>
+            <div class="prompt">"¿Qué área debe mejorar el negocio?"</div>
+            <p style="font-size:13px;margin:0;"><strong>Lectura:</strong> la atención está bien (4 promedio), pero el <strong>precio es lo que más se critica</strong> (2 y 4). Ahí conviene revisar.</p>
+        </div>`
+    },
+
+    // ---------- 14. PREGUNTAS ----------
+    {
+        titulo: '7. Preguntas para interpretar una tabla',
+        num: '14 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Antes de pedir análisis, pregúntate a ti mismo. La IA responde mejor si sabes qué buscar:</p>
+        <div class="block block-blue"><div class="block-title">Preguntas útiles</div>
+        <ul style="font-size:15px;">
+            <li>¿Cuál es el <strong>total</strong> o el <strong>promedio</strong>?</li>
+            <li>¿Qué fila es la <strong>mejor</strong> y cuál la <strong>peor</strong>?</li>
+            <li>¿Qué valores <strong>sobresalen</strong> o se ven raros?</li>
+            <li>¿Qué columna explica mejor el problema?</li>
+            <li>¿Qué decisión puedo tomar con esto?</li>
+        </ul></div>
+        <div class="block block-pink"><div class="block-title">Consejo</div>
+        Una buena pregunta convierte un montón de números en <strong>una decisión concreta</strong>.</div>`
+    },
+
+    // ---------- 15. ENTRAR TABLA A IA ----------
+    {
+        titulo: '8. Llevar la tabla a la IA',
+        num: '15 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Opción 1: pegar el texto</div>
+        Copia la tabla (Excel/Sheets) y pégala en el chat de la IA. <em>Ella puede leerla.</em></div>
+        <div class="block"><div class="block-title">Opción 2: subir el archivo</div>
+        Sube el archivo <strong>.xlsx</strong>, <strong>.csv</strong> o una <strong>foto/PDF</strong> de la tabla.</div>
+        <div class="block block-pink"><div class="block-title">Opción 3: escribir la tabla</div>
+        Escríbela con símbolos: <em>Producto | Precio | Cantidad<br>Café | 25 | 10</em></div>
+        <div class="block block-vino"><div class="block-title">Regla</div>
+        Pide análisis <strong>usando los datos que le diste</strong>, no datos inventados.</div>`
+    },
+
+    // ---------- 16. PROMPT ANALISIS ----------
+    {
+        titulo: '8.1 Prompt para analizar la tabla',
+        num: '16 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Prompt completo</div>
+        <em>"Te comparto esta tabla de [negocio]: [tabla]. Solo usa estos datos. 1) Resume qué información contiene. 2) Calcula totales y promedios. 3) Señala el mejor y el peor resultado. 4) Da 2 recomendaciones con base en los datos. No inventes datos."</em></div>
+        <div class="block"><div class="block-title">Ejemplo con la tabla de ventas</div>
+        <em>"Te comparto las ventas de la semana: ... Identifica qué producto conviene promover y cuál revisar."</em></div>
+        <div class="block block-pink" style="margin-top:10px;"><div class="block-title">Consejo</div>
+        Pide que la IA <strong>muestre los cálculos</strong> para que puedas verificarlos.</div>`
+    },
+
+    // ---------- 17. VERIFICAR ----------
+    {
+        titulo: '9. Verificar la información',
+        num: '17 / 22',
+        body: `<div class="block block-vino"><div class="block-title">Cuidado</div>
+        Si la IA no leyó bien la tabla, puede <strong>inventar totales o confundir datos</strong>.</div>
+        <p style="margin-top:20px;font-size:16px;"><strong>Cómo verificar:</strong></p>
+        <ul style="font-size:15px;">
+            <li><span class="check">✔</span> Compara los <strong>totales</strong> que dice la IA con los de la hoja.</li>
+            <li><span class="check">✔</span> Revisa que use <strong>tus cifras</strong>, no números de otros casos.</li>
+            <li><span class="check">✔</span> Pide: <em>"¿Qué filas usaste para llegar a ese total?"</em></li>
+            <li><span class="check">✔</span> Confirma el <strong>promedio</strong> con una calculadora.</li>
+            <li><span class="check">✔</span> Si hay dudas, <strong>simplifica la tabla</strong> y vuelve a preguntar.</li>
+        </ul>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Regla</div>
+        <strong>La IA analiza, tú confirmas los números.</strong></div>`
+    },
+
+    // ---------- 18. BUENAS PRACTICAS ----------
+    {
+        titulo: '10. Buenas prácticas',
+        num: '18 / 22',
+        body: `<ul style="font-size:16px;line-height:2.4;">
+            <li><strong>Revisa encabezados</strong> antes de analizar.</li>
+            <li><strong>Una columna = un solo tipo</strong> de dato.</li>
+            <li><strong>Da contexto</strong> a la IA: qué negocio y qué quieres saber.</li>
+            <li><strong>Pide pasos claros</strong>: total, promedio, mejor, peor.</li>
+            <li><strong>Verifica los cálculos</strong> antes de decidir.</li>
+            <li><strong>Decide con datos</strong>, no con corazonadas.</li>
+        </ul>
+        <div class="block center" style="margin-top:25px;"><div class="block-title">Frase del tema</div>
+        <em>"Los datos bien leídos convierten dudas en decisiones."</em></div>`
+    },
+
+    // ---------- 19. ERRORES COMUNES ----------
+    {
+        titulo: '10.1 Errores comunes',
+        num: '19 / 22',
+        body: `<div class="columns">
+            <div><strong style="color:#691b31;">Error</strong>
+            <ul style="font-size:15px;">
+                <li>Confundir filas con columnas.</li>
+                <li>Mezclar datos de distinto tipo en una columna.</li>
+                <li>Pedir análisis sin contexto.</li>
+                <li>Creer todo lo que responde la IA.</li>
+                <li>Decidir solo por el número más grande.</li>
+            </ul></div>
+            <div><strong style="color:#3d5a96;">Solución</strong>
+            <ul style="font-size:15px;">
+                <li>Fila = caso, columna = variable.</li>
+                <li>Separa números, fechas y texto.</li>
+                <li>Di qué negocio y qué quieres saber.</li>
+                <li>Verifica totales y promedios.</li>
+                <li>Pregunta también el <em>porqué</em>.</li>
+            </ul></div>
+        </div>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Recuerda</div>
+        <strong>Tabla limpia + pregunta clara</strong> = análisis confiable.</div>`
+    },
+
+    // ---------- 20. APLICACION ----------
+    {
+        titulo: '10.2 Aplicación práctica con la IA',
+        num: '20 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Prueba con tu propia tabla</div>
+        Toma cualquier tabla que conozcas (ventas, gastos, asistencias) y escribe:</div>
+        <div class="example-box" style="margin-top:10px;">
+            <h4>Prompt guía</h4>
+            <div class="prompt">"Aquí está mi tabla de [contexto]: [tabla]. Solo usa estos datos. Dame: 1) resumen, 2) total y promedio de [columna], 3) mejor y peor resultado, 4) 2 recomendaciones. No inventes datos y muestra cómo calculaste."</div>
+        </div>
+        <div class="block" style="margin-top:10px;"><div class="block-title">Luego...</div>
+        Compara los cálculos con tu hoja de cálculo y guarda las conclusiones.</div>`
+    },
+
+    // ---------- 21. ACTIVIDAD ----------
+    {
+        titulo: '11. Actividad práctica',
+        num: '21 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Reto de la semana</div>
+        Analiza una tabla real con IA:</div>
+        <ol style="font-size:16px;line-height:2.4;">
+            <li><strong>Consigue una tabla</strong>: ventas, gastos, asistencias o la que tengas a la mano.</li>
+            <li><strong>Léela tú primero</strong>: identifica encabezados y un dato importante.</li>
+            <li><strong>Pásala a la IA</strong> (pegada, archivo o foto) y pide el análisis.</li>
+            <li><strong>Verifica</strong> totales y promedios.</li>
+            <li>Escribe <strong>1 decisión</strong> que tomarías con esos datos.</li>
+        </ol>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Entregable sugerido</div>
+        Tabla + resumen de la IA + tus verificaciones + 1 decisión con base en datos.</div>`
+    },
+
+    // ---------- 22. CIERRE ----------
+    {
+        titulo: 'Gracias por su atención',
+        num: '22 / 22',
+        body: `<div class="final">
+            <h2>¡Lee tus datos antes de decidir!</h2>
+            <p>Una tabla bien interpretada vale más que mil opiniones.</p>
+            <p style="margin-top:30px;color:#3d5a96;font-weight:700;">Transforma tu Trabajo y tu Vida con Inteligencia Artificial — ICATHI</p>
+        </div>`
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Transforma tu Trabajo y tu Vida<span>con Inteligencia Artificial</span></h1>' +
+            '<div class="tema-label">Tema:</div>' +
+            '<div class="tema">3.1 Interpretación de tablas<br>y hojas de cálculo</div>' +
+            '<div class="instituto">Instituto de Capacitación del Estado de Hidalgo</div>' +
+            '<div class="fecha">' + new Date().getFullYear() + '</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+</body>
+</html>
